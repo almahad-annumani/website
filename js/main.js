@@ -60,7 +60,7 @@ ${fi('Location','text','name="country_and_city"')}${al?fi('Seminary/Institute st
 enquiry:()=>{const c=crs();if(!c.id)return BN+EMPTY();const al=c.aud=='alimiyah',pp=(FO&&FO.lists&&FO.lists.preferred_platforms||[]).length?FO.lists.preferred_platforms.filter(x=>!/telegram/i.test(x)):['Email','WhatsApp'];return BN+`<div class="fm"><h1 style="margin-bottom:14px">Enquiry Form</h1>${EM()}${HP}${se('Enquiry for:',['Myself/My child','Myself','My child'],'enquiry_for')}${fi('Name and Surname','text','name="student_name"')}${fi('Location (Optional)','text','name="country_and_city"')}${al?fi('Seminary/Institute studied at','text','name="seminary_name"')+fi('Location of Seminary/Institute','text','name="seminary_location"'):''}${fi('Email address','email','name="email"')}${fi('WhatsApp Number','tel','name="whatsapp"')}${se('Preferred platform for communication',['Choose',...pp],'preferred_platform')}<label class="fi">Goals, Schedule and other info. (Do not submit sensitive information)</label><textarea class="f" name="goals"></textarea>${TERMS}<a class="btn" style="width:132px" href="#enquiry" onclick="doEnq(this);return false">Submit Enquiry</a></div>`}};
 R.course1=R.course;
 const SHEET=S.appsScript||'';
-let tz='local',LIVE=null,cur=null,gi=1;try{tz=localStorage.getItem('tz')||'local'}catch(e){}
+let tz='local',LIVE=null,cur=null,gi=1;
 const okTz=z=>{if(z=='local'||z=='utc')return true;try{new Intl.DateTimeFormat('en',{timeZone:z});return true}catch(e){return false}};if(!okTz(tz))tz='local';
 let consent=S.cookieNotice===false?'yes':null;try{if(consent!='yes')consent=localStorage.getItem('cc')}catch(e){}
 const DN=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],Dd={day:'numeric',month:'long',year:'numeric'},Hm={hour:'2-digit',minute:'2-digit'};
@@ -85,7 +85,7 @@ const TZFB=['Africa/Cairo','Africa/Johannesburg','Africa/Lagos','Africa/Nairobi'
 const tzList=()=>{try{const l=Intl.supportedValuesOf('timeZone');if(l&&l.length)return l}catch(e){}return TZFB};
 const tzOff=z=>{try{const p=new Intl.DateTimeFormat('en-GB',{timeZone:z,timeZoneName:'shortOffset'}).formatToParts(new Date()).find(x=>x.type=='timeZoneName');return p?p.value:''}catch(e){return ''}};
 const tzLabel=()=>tz=='local'?'your local time ('+ZN()+')':tz=='utc'?'UTC (GMT)':tz.replace(/_/g,' ')+' ('+tzOff(tz)+')';
-function setTz(v){tz=v;if(consent=='yes')try{localStorage.setItem('tz',tz)}catch(e){}paint();closeTz();toast('Times are now shown in '+tzLabel())}
+function setTz(v){tz=v;paint();closeTz();toast('Times are now shown in '+tzLabel())}
 function closeTz(){const m=document.getElementById('tzm');if(m)m.style.display='none'}
 function openTz(){let m=document.getElementById('tzm');
  if(!m){m=document.createElement('div');m.id='tzm';m.setAttribute('role','dialog');m.setAttribute('aria-label','Choose a time zone');
@@ -171,6 +171,6 @@ function tzIntro(){let seen=null;try{seen=localStorage.getItem('tzn')}catch(e){}
  if(seen||tzIntro.done)return;tzIntro.done=1;mt.innerHTML='<b>Time zones</b><br><br>Class times are shown in your local time ('+ZN()+'). Tap the world clock icon at the top right to choose a different time zone.';md.style.display='grid';if(consent=='yes')try{localStorage.setItem('tzn','1')}catch(e){}}
 /* cookie notice */
 function ckChoice(v){consent=v;try{localStorage.setItem('cc',v)}catch(e){}document.getElementById('ck').style.display='none';
- if(v=='yes'){try{localStorage.setItem('tz',tz)}catch(e){}refSave()}else{try{localStorage.removeItem('tz');localStorage.removeItem('ref');localStorage.removeItem('tzn')}catch(e){}}tzIntro()}
-if(consent=='yes'||consent=='no')tzIntro();else{document.getElementById('ckt').innerHTML='We use your browser’s storage to remember your time zone choice and any referral link you arrived from. We do not use advertising cookies.'+(S.privacyPolicy?' <a href="'+esc(S.privacyPolicy)+'" target="_blank" rel="noopener">Privacy Policy</a>':'');document.getElementById('ck').style.display='flex'}
+ if(v=='yes'){refSave()}else{try{localStorage.removeItem('tz');localStorage.removeItem('ref');localStorage.removeItem('tzn')}catch(e){}}tzIntro()}
+if(consent=='yes'||consent=='no')tzIntro();else{document.getElementById('ckt').innerHTML='Accept to let us remember any referral link you arrived from. This is stored only on your device. We do not use advertising cookies.'+(S.privacyPolicy?' <a href="'+esc(S.privacyPolicy)+'" target="_blank" rel="noopener">Privacy Policy</a>':'');document.getElementById('ck').style.display='flex'}
 document.getElementById('cka').onclick=()=>ckChoice('yes');document.getElementById('ckd').onclick=()=>ckChoice('no');
